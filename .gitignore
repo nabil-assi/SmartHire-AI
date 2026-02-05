@@ -1,0 +1,14 @@
+# save the important keys 
+.env
+*.log
+
+# Too heavy to upload
+node_modules/
+
+# تجاهل نواتج الكود (الملفات المحولة من TS إلى JS)
+dist/
+build/
+
+# تجاهل ملفات النظام المزعجة
+.DS_Store
+Thumbs.db
