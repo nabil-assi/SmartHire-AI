@@ -17,8 +17,10 @@ app.get('/health', (req: Request, res: Response) => {
 });
 
 import jobRoutes from './routes/jobRoutes';
+ 
 // ...
 app.use('/api/jobs', jobRoutes);
+ 
 
 const PORT = process.env.PORT || 5000;
 

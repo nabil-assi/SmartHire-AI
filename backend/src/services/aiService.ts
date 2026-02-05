@@ -7,41 +7,35 @@ export const analyzeResume = async (resumeText: string, jobDescription: string) 
         const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
         const prompt = `
-        You are an advanced ATS (Applicant Tracking System). 
-        Task: Compare the Candidate's Resume against the Job Description.
-        
-        Job Description: "${jobDescription}"
-        Candidate Resume: "${resumeText}"
-
-        Return ONLY a JSON object with this EXACT structure:
+        You are an expert HR recruiter. Analyze the following resume against the job description.
+        Return ONLY a valid JSON object with this structure:
         {
-          "score": (number 0-100),
-          "analysis": {
-            "strengths": ["string", "string"],
-            "weaknesses": ["string", "string"],
+            "score": number (0-100),
+            "strengths": ["string"],
+            "weaknesses": ["string"],
             "recommendation": "string"
-          }
         }
+        
+        Job Description: ${jobDescription}
+        Resume Text: ${resumeText}
         `;
 
         const result = await model.generateContent(prompt);
         const response = await result.response;
-        let text = response.text();
-
-        // تنظيف الرد من أي علامات markdown قد يضيفها الـ AI
-        text = text.replace(/```json|```/g, "").trim();
-
-        return JSON.parse(text);
-    } catch (error) {
-        console.error("AI Analysis Error:", error);
-        // رد احتياطي في حال فشل الذكاء الاصطناعي لضمان عدم توقف النظام
+        const text = response.text();
+        
+        // تنظيف النص من أي علامات Markdown قد يضيفها جيمناي (مثل ```json)
+        const cleanText = text.replace(/```json|```/g, "").trim();
+        
+        return JSON.parse(cleanText);
+    } catch (error: any) {
+        console.error("Gemini AI Error:", error.message);
+        // لا ترجع "Failed to analyze"، بل ارجع كائن فارغ محترم أو ارمِ الخطأ للكنترولر
         return {
             score: 0,
-            analysis: {
-                strengths: [],
-                weaknesses: ["Failed to analyze"],
-                recommendation: "System error during AI processing."
-            }
+            strengths: [],
+            weaknesses: ["AI Communication Error"],
+            recommendation: "Check API Key and connectivity."
         };
     }
 };

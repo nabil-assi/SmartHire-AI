@@ -1,23 +1,28 @@
-import multer from 'multer';
+import multer, { FileFilterCallback } from 'multer';
+import { Request } from 'express';
 import path from 'path';
 
-// تخزين الملف مؤقتاً في مجلد uploads
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
         cb(null, 'uploads/');
     },
     filename: (req, file, cb) => {
-        cb(null, `${Date.now()}-${file.originalname}`);
+        // تنظيف اسم الملف من المسافات والرموز
+        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+        cb(null, file.fieldname + '-' + uniqueSuffix + path.extname(file.originalname));
     }
 });
 
-// فلترة الملفات: فقط PDF
-const fileFilter = (req: any, file: any, cb: any) => {
+const fileFilter = (req: Request, file: Express.Multer.File, cb: FileFilterCallback) => {
     if (file.mimetype === 'application/pdf') {
         cb(null, true);
     } else {
-        cb(new Error('Only PDFs are allowed!'), false);
+        cb(new Error('Only PDF files are allowed!'));
     }
 };
 
-export const upload = multer({ storage, fileFilter });
+export const upload = multer({ 
+    storage, 
+    fileFilter,
+    limits: { fileSize: 5 * 1024 * 1024 } // حد أقصى 5 ميجابايت (حتى لا يفجر أحد سيرفرك)
+});
