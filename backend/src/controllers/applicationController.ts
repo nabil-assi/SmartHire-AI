@@ -22,18 +22,18 @@ export const applyToJob = asyncHandler(async (req: Request, res: Response) => {
     //  const resumeText = "Sample resume text for testing purposes.";
 
     const resumeText = await extractTextFromPDF(file.path);
-   // تأكد من أن aiResult يحتوي على البيانات المطلوبة
-const aiResult = await analyzeResume(resumeText, job.description);
+    // تأكد من أن aiResult يحتوي على البيانات المطلوبة
+    const aiResult = await analyzeResume(resumeText, job.description);
 
-const application = await prisma.application.create({
-    data: {
-        candidateName,
-        resumeText,
-        jobId,
-        score: aiResult.score || 0, // القيمة المستخرجة من AI
-        analysis: aiResult // الكائن الكامل (strengths, weaknesses, recommendation)
-    }
-});
+    const application = await prisma.application.create({
+        data: {
+            candidateName,
+            resumeText,
+            jobId,
+            score: aiResult.score || 0, // القيمة المستخرجة من AI
+            analysis: aiResult // الكائن الكامل (strengths, weaknesses, recommendation)
+        }
+    });
 
     res.status(201).json({
         success: true,
