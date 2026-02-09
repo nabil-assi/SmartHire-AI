@@ -10,11 +10,12 @@ const app: Application = express();
 app.use(cors());
 app.use(express.json());
 // const message : string = "Hello TS";
-// console.log(message);
+
 // Health Check Route
 app.get('/health', (req: Request, res: Response) => {
   res.status(200).json({ status: 'Server is running', timestamp: new Date() });
 });
+
 
 import jobRoutes from './routes/jobRoutes';
  

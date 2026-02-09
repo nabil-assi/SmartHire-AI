@@ -1,11 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Search, MapPin, Briefcase, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   Select,
   SelectContent,
@@ -15,116 +21,71 @@ import {
 } from "@/components/ui/select";
 import { useLanguage } from "@/lib/i18n/language-context";
 import Link from "next/link";
-
-const availableJobs = [
-  {
-    id: "1",
-    title: "Senior Software Engineer",
-    department: "Engineering",
-    location: "Remote / Dubai",
-    type: "Full-time",
-    experience: "5+ years",
-    description:
-      "We are looking for a senior software engineer to join our team and help build scalable web applications using modern technologies.",
-    skills: ["React", "TypeScript", "Node.js", "AWS", "GraphQL"],
-    postedDate: "2026-01-15",
-  },
-  {
-    id: "2",
-    title: "Product Manager",
-    department: "Product",
-    location: "New York, USA",
-    type: "Full-time",
-    experience: "3+ years",
-    description:
-      "Lead product strategy and development for our flagship product. Work closely with engineering and design teams.",
-    skills: ["Product Strategy", "Agile", "User Research", "Analytics"],
-    postedDate: "2026-01-12",
-  },
-  {
-    id: "3",
-    title: "UX Designer",
-    department: "Design",
-    location: "Remote",
-    type: "Full-time",
-    experience: "2+ years",
-    description:
-      "Create beautiful and intuitive user experiences for our web and mobile applications.",
-    skills: ["Figma", "User Research", "Prototyping", "Design Systems"],
-    postedDate: "2026-01-10",
-  },
-  {
-    id: "5",
-    title: "DevOps Engineer",
-    department: "Engineering",
-    location: "London, UK",
-    type: "Full-time",
-    experience: "4+ years",
-    description:
-      "Build and maintain our cloud infrastructure. Implement CI/CD pipelines and ensure system reliability.",
-    skills: ["Kubernetes", "Docker", "CI/CD", "Terraform", "AWS"],
-    postedDate: "2026-01-08",
-  },
-  {
-    id: "6",
-    title: "Data Scientist",
-    department: "Analytics",
-    location: "Remote / Berlin",
-    type: "Full-time",
-    experience: "3+ years",
-    description:
-      "Apply machine learning and statistical techniques to solve complex business problems.",
-    skills: ["Python", "Machine Learning", "SQL", "TensorFlow", "Statistics"],
-    postedDate: "2026-01-20",
-  },
-  {
-    id: "7",
-    title: "Marketing Manager",
-    department: "Marketing",
-    location: "Dubai, UAE",
-    type: "Full-time",
-    experience: "4+ years",
-    description:
-      "Lead our marketing initiatives and drive growth through innovative campaigns.",
-    skills: ["Digital Marketing", "SEO", "Content Strategy", "Analytics"],
-    postedDate: "2026-01-18",
-  },
-];
+import { apiClient } from "@/lib/api"; // استخدم المركز الذي أنشأناه
+ 
 
 export default function CandidateJobsPage() {
   const { t, language } = useLanguage();
+
+  const [jobs, setJobs] = useState<any[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [locationFilter, setLocationFilter] = useState("all");
-  const [experienceFilter, setExperienceFilter] = useState("all");
+  const [isLoading, setIsLoading] = useState(true);
 
-  const filteredJobs = availableJobs.filter((job) => {
+  // ✅ fetch في مكانه الصح
+  useEffect(() => {
+    const fetchJobs = async () => {
+      try {
+        setIsLoading(true);
+        const res = await fetch("http://localhost:5000/api/jobs");
+        const result = await res.json();
+        setJobs(result.data);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchJobs();
+  }, []);
+  const filteredJobs = jobs.filter((job) => {
     const matchesSearch =
       job.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       job.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      job.skills.some((skill) =>
-        skill.toLowerCase().includes(searchQuery.toLowerCase())
+      job.skills.some((skill: string) =>
+        skill.toLowerCase().includes(searchQuery.toLowerCase()),
       );
+
     const matchesLocation =
       locationFilter === "all" ||
       job.location.toLowerCase().includes(locationFilter.toLowerCase());
+
     return matchesSearch && matchesLocation;
   });
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const now = new Date();
-    const diffTime = Math.abs(now.getTime() - date.getTime());
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    const diffDays = Math.ceil(
+      Math.abs(now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24),
+    );
 
     if (diffDays === 1) return language === "en" ? "1 day ago" : "منذ يوم واحد";
     if (diffDays < 7)
-      return language === "en" ? `${diffDays} days ago` : `منذ ${diffDays} أيام`;
+      return language === "en"
+        ? `${diffDays} days ago`
+        : `منذ ${diffDays} أيام`;
     if (diffDays < 30)
       return language === "en"
         ? `${Math.floor(diffDays / 7)} weeks ago`
         : `منذ ${Math.floor(diffDays / 7)} أسابيع`;
+
     return date.toLocaleDateString();
   };
+  if (isLoading) {
+    return <div className="text-center py-20">Loading jobs...</div>;
+  }
 
   return (
     <div className="space-y-6">
@@ -174,7 +135,7 @@ export default function CandidateJobsPage() {
                   <SelectItem value="new york">New York</SelectItem>
                 </SelectContent>
               </Select>
-              <Select
+              {/* <Select
                 value={experienceFilter}
                 onValueChange={setExperienceFilter}
               >
@@ -192,7 +153,7 @@ export default function CandidateJobsPage() {
                   <SelectItem value="mid">Mid Level</SelectItem>
                   <SelectItem value="senior">Senior</SelectItem>
                 </SelectContent>
-              </Select>
+              </Select> */}
             </div>
           </div>
         </CardContent>
@@ -233,7 +194,7 @@ export default function CandidateJobsPage() {
               <p className="text-sm text-muted-foreground line-clamp-2">
                 {job.description}
               </p>
-              <div className="flex flex-wrap gap-1.5">
+              {/* <div className="flex flex-wrap gap-1.5">
                 {job.skills.slice(0, 4).map((skill) => (
                   <Badge
                     key={skill}
@@ -248,7 +209,7 @@ export default function CandidateJobsPage() {
                     +{job.skills.length - 4}
                   </Badge>
                 )}
-              </div>
+              </div> */}
             </CardContent>
             <CardFooter className="pt-3 border-t border-border">
               <Link href={`/candidate/jobs/${job.id}/apply`} className="w-full">

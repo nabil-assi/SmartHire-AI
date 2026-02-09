@@ -7,11 +7,19 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+ 
 model Job {
   id           String        @id @default(uuid())
   title        String
   description  String        @db.Text
   requirements String?       @db.Text
+  
+  skills       String?       @db.Text
+  location     String        @default("Remote")
+  department   String?
+  type         String        @default("Full-time")
+  experience   String?
+  
   createdAt    DateTime      @default(now())
   applications Application[]
 }
