@@ -1,8 +1,7 @@
 import Groq from "groq-sdk";
 
-// تأكد أن المفتاح موجود في الـ .env باسم GROQ_API_KEY
-const groq = new Groq({ 
-    apiKey: process.env.GROQ_API_KEY || "" 
+const groq = new Groq({
+    apiKey: process.env.GROQ_API_KEY || ""
 });
 
 export const analyzeResume = async (resumeText: string, jobDescription: string) => {
@@ -24,6 +23,7 @@ export const analyzeResume = async (resumeText: string, jobDescription: string) 
                       "strengths": string[], // Top 3-5 technical strengths
                       "weaknesses": string[], // Critical gaps compared to JD
                       "recommendation": string // One clear action for the candidate
+
                     }`
                 },
                 {
@@ -35,10 +35,9 @@ export const analyzeResume = async (resumeText: string, jobDescription: string) 
                     ${resumeText}`
                 }
             ],
-            // استخدام أحدث موديل متاح في 2026
-            model: "llama-3.3-70b-versatile", 
-            temperature: 0.3, // للحصول على نتائج دقيقة وغير عشوائية
-            response_format: { type: "json_object" } 
+            model: "llama-3.3-70b-versatile",
+            temperature: 0.3,
+            response_format: { type: "json_object" }
         });
 
         const content = chatCompletion.choices[0]?.message?.content;
@@ -53,12 +52,12 @@ export const analyzeResume = async (resumeText: string, jobDescription: string) 
         // طباعة الخطأ في الكونسول لتسهيل الـ Debugging
         console.error("--- AI SERVICE ERROR ---");
         console.error("Message:", error.message);
-        
-        return { 
-            score: 0, 
-            strengths: [], 
-            weaknesses: [error.message || "Unknown AI Error"], 
-            recommendation: "Check your Groq API quota and model name." 
+
+        return {
+            score: 0,
+            strengths: [],
+            weaknesses: [error.message || "Unknown AI Error"],
+            recommendation: "Check your Groq API quota and model name."
         };
     }
 };

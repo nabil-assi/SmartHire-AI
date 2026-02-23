@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react"
+import React from "react";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -9,10 +9,17 @@ import { Eye, EyeOff, Mail, Lock, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useLanguage } from "@/lib/i18n/language-context";
+import { error } from "console";
 
 export default function RegisterPage() {
   const { t, language, setLanguage } = useLanguage();
@@ -32,13 +39,51 @@ export default function RegisterPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.password !== formData.confirmPassword) {
+      alert("Unmached Passwords");
       return;
     }
+
     setIsLoading(true);
-    // Simulate registration
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/auth/register`,
+        {
+          method: "POST",
+          headers: {
+            "Content-type": "application/json",
+          },
+          body: JSON.stringify({
+            fullName: formData.fullName,
+            email: formData.email,
+            password: formData.password,
+            confirmPassword: formData.confirmPassword,
+            role: "APPLICANT",
+            termsAccepted: formData.termsAccepted,
+          }),
+        },
+      );
+
+      if (!response.ok) {
+        let errorMessage = `Error: ${response.status}`;
+        try {
+          const errorData = await response.json();
+          errorMessage = errorData.message || errorMessage;
+        } catch (parseError) {
+          console.error("Server returned non-JSON response");
+        }
+        throw new Error(errorMessage);
+      }
+
+      const result = await response.json();
+
+      console.log("Success", result);
+    } catch (error: any) {
+      console.error(`Registration failed: ${error.message}`);
+    } finally {
+      setIsLoading(false);
+    }
     setIsLoading(false);
-    router.push(formData.role === "recruiter" ? "/dashboard" : "/candidate/jobs");
+    router.push("/candidate/jobs");
   };
 
   const handleGoogleSignUp = () => {
@@ -161,7 +206,10 @@ export default function RegisterPage() {
                   className="pl-10 pr-10"
                   value={formData.confirmPassword}
                   onChange={(e) =>
-                    setFormData({ ...formData, confirmPassword: e.target.value })
+                    setFormData({
+                      ...formData,
+                      confirmPassword: e.target.value,
+                    })
                   }
                   required
                 />
@@ -192,13 +240,19 @@ export default function RegisterPage() {
               >
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="recruiter" id="recruiter" />
-                  <Label htmlFor="recruiter" className="font-normal cursor-pointer">
+                  <Label
+                    htmlFor="recruiter"
+                    className="font-normal cursor-pointer"
+                  >
                     {t("auth.recruiter")}
                   </Label>
                 </div>
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="candidate" id="candidate" />
-                  <Label htmlFor="candidate" className="font-normal cursor-pointer">
+                  <Label
+                    htmlFor="candidate"
+                    className="font-normal cursor-pointer"
+                  >
                     {t("auth.candidate")}
                   </Label>
                 </div>
@@ -210,10 +264,16 @@ export default function RegisterPage() {
                 id="terms"
                 checked={formData.termsAccepted}
                 onCheckedChange={(checked) =>
-                  setFormData({ ...formData, termsAccepted: checked as boolean })
+                  setFormData({
+                    ...formData,
+                    termsAccepted: checked as boolean,
+                  })
                 }
               />
-              <Label htmlFor="terms" className="text-sm font-normal cursor-pointer text-muted-foreground">
+              <Label
+                htmlFor="terms"
+                className="text-sm font-normal cursor-pointer text-muted-foreground"
+              >
                 {t("auth.termsAgree")}
               </Label>
             </div>
@@ -267,7 +327,10 @@ export default function RegisterPage() {
 
           <p className="text-center text-sm text-muted-foreground">
             {t("auth.hasAccount")}{" "}
-            <Link href="/login" className="text-primary hover:underline font-medium">
+            <Link
+              href="/login"
+              className="text-primary hover:underline font-medium"
+            >
               {t("auth.login")}
             </Link>
           </p>

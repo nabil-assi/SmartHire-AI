@@ -1,8 +1,17 @@
 "use client";
 
-import { X, Users, Edit, XCircle, ExternalLink } from "lucide-react";
+import {
+  X,
+  Users,
+  Edit,
+  XCircle,
+  ExternalLink,
+  CheckCircle,
+  Trash2,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { toast } from "sonner";
 import {
   Dialog,
   DialogContent,
@@ -20,6 +29,8 @@ import {
 import { Progress } from "@/components/ui/progress";
 import { useLanguage } from "@/lib/i18n/language-context";
 import Link from "next/link";
+import { useState } from "react";
+import router from "next/router";
 
 interface Job {
   id: string;
@@ -29,7 +40,7 @@ interface Job {
   applicants: number;
   createdDate: string;
   description: string;
-  skills: string[];
+  skills: string;
 }
 
 interface JobDetailModalProps {
@@ -38,17 +49,110 @@ interface JobDetailModalProps {
   onClose: () => void;
 }
 
-// Sample applicants for this job
-const jobApplicants = [
-  { id: "1", name: "Ahmed Hassan", matchScore: 92, status: "shortlisted" },
-  { id: "2", name: "Sarah Miller", matchScore: 87, status: "reviewed" },
-  { id: "3", name: "John Smith", matchScore: 85, status: "pending" },
-  { id: "4", name: "Maria Garcia", matchScore: 78, status: "pending" },
-  { id: "5", name: "David Lee", matchScore: 72, status: "rejected" },
-];
-
 export function JobDetailModal({ job, open, onClose }: JobDetailModalProps) {
   const { t } = useLanguage();
+  const [isClosing, setIsClosing] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [applicants, setApplicants] = useState<any[]>([]); // يجب أن تحدد نوع البيانات هنا بناءً على ما تتوقعه من API  
+  const handleDeleteJob = async () => {
+    if (!confirm("Are you sure you want to delete this job?")) return;
+
+    setIsClosing(true);
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/jobs/${job.id}/delete`,
+        {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+        },
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to delete job");
+      }
+
+      const result = await response.json();
+
+      toast.success(result.message || "Job deleted successfully!");
+
+      onClose();
+    } catch (error) {
+      console.error("Fetch Error:", error);
+      toast.error(
+        error instanceof Error ? error.message : "Error deleting job",
+      );
+    } finally {
+      setIsClosing(false);
+    }
+  };
+
+  const handleCloseJob = async () => {
+    if (!confirm("Are you sure you want to change this job status?")) return;
+
+    setIsClosing(true);
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/jobs/${job.id}/change-status`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+        },
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to update status");
+      }
+
+      const result = await response.json();
+
+      toast.success(result.message || "Job status updated!");
+
+      onClose();
+    } catch (error) {
+      console.error("Fetch Error:", error);
+      toast.error(
+        error instanceof Error ? error.message : "Error updating job",
+      );
+    } finally {
+      setIsClosing(false);
+    }
+  };
+  const handleViewApplicants = async () => {
+    setIsLoading(true); 
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/jobs/${job.id}/applications`,
+        {
+          method: "GET",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+        },
+      );
+
+      if (!response.ok) throw new Error("Failed to fetch applicants");
+
+      const result = await response.json();
+
+      // هنا يجب أن تضع البيانات في State لتعرضها في الواجهة
+      setApplicants(result.data);
+
+      toast.success("Applicants loaded!");
+
+      router.push(`/dashboard/jobs/${job.id}/applicants`); // تأكد من أن هذا المسار موجود في تطبيقك
+    } catch (error) {
+      toast.error("Error fetching applicants");
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const getStatusBadgeClass = (status: string) => {
     switch (status) {
@@ -75,7 +179,8 @@ export function JobDetailModal({ job, open, onClose }: JobDetailModalProps) {
                 {job.title}
               </DialogTitle>
               <p className="text-sm text-muted-foreground mt-1">
-                {job.department} • Created {new Date(job.createdDate).toLocaleDateString()}
+                {job.department} • Created{" "}
+                {new Date(job.createdDate).toLocaleDateString()}
               </p>
             </div>
             <Badge
@@ -101,13 +206,17 @@ export function JobDetailModal({ job, open, onClose }: JobDetailModalProps) {
             </p>
           </div>
 
+          {/* const skillsArray = job.skills 
+          ? job.skills.split(',').map(s => s.trim().toLowerCase()) 
+          : []; */}
+
           {/* Required Skills */}
           <div>
             <h3 className="text-sm font-semibold text-foreground mb-2">
               {t("jobs.requiredSkills")}
             </h3>
             <div className="flex flex-wrap gap-2">
-              {job.skills.map((skill) => (
+              {job.skills.split(",").map((skill: string) => (
                 <Badge
                   key={skill}
                   variant="outline"
@@ -119,80 +228,50 @@ export function JobDetailModal({ job, open, onClose }: JobDetailModalProps) {
             </div>
           </div>
 
-          {/* Applicants Table */}
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-semibold text-foreground">
-                {t("jobs.applicants")} ({jobApplicants.length})
-              </h3>
-              <Link href={`/applicants?job=${job.id}`}>
-                <Button variant="ghost" size="sm" className="gap-1 text-primary">
-                  {t("jobs.viewApplicants")}
-                  <ExternalLink className="h-3 w-3" />
-                </Button>
-              </Link>
-            </div>
-            <div className="border border-border rounded-lg overflow-hidden">
-              <Table>
-                <TableHeader>
-                  <TableRow className="bg-secondary/50 hover:bg-secondary/50">
-                    <TableHead className="text-muted-foreground font-medium">Name</TableHead>
-                    <TableHead className="text-muted-foreground font-medium">
-                      {t("applicants.matchScore")}
-                    </TableHead>
-                    <TableHead className="text-muted-foreground font-medium">
-                      {t("jobs.status")}
-                    </TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {jobApplicants.map((applicant) => (
-                    <TableRow key={applicant.id} className="border-border">
-                      <TableCell className="font-medium text-foreground">
-                        {applicant.name}
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex items-center gap-2">
-                          <Progress
-                            value={applicant.matchScore}
-                            className="h-2 w-16"
-                          />
-                          <span className="text-sm text-foreground font-medium">
-                            {applicant.matchScore}%
-                          </span>
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <Badge className={getStatusBadgeClass(applicant.status)}>
-                          {applicant.status}
-                        </Badge>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          </div>
-
           {/* Action Buttons */}
           <div className="flex flex-wrap gap-3 pt-4 border-t border-border">
-            <Button className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90">
+            {/* <Button className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90">
               <Edit className="h-4 w-4" />
               {t("jobs.edit")}
+            </Button> */}
+            <Button
+              variant="destructive" // هذا يعطيه اللون الأحمر الصريح فوراً
+              className="gap-2 shadow-sm hover:shadow-destructive/20 transition-all"
+              onClick={() => handleDeleteJob(job.id)}
+            >
+              <Trash2 className="h-4 w-4" />
+              {t("jobs.deleteJob")}
             </Button>
             <Button
               variant="outline"
-              className="gap-2 border-destructive/30 text-destructive hover:bg-destructive/10 bg-transparent"
+              disabled={isClosing} // تعطيل الزر أثناء التحميل لمنع نقرات متعددة
+              className={`gap-2 bg-transparent ${
+                job.status === "active"
+                  ? "border-destructive/30 text-destructive hover:bg-destructive/10" // ستايل الإغلاق
+                  : "border-primary/30 text-primary hover:bg-primary/10" // ستايل التنشيط
+              }`}
+              onClick={handleCloseJob}
             >
-              <XCircle className="h-4 w-4" />
-              {t("jobs.closeJob")}
+              {isClosing ? (
+                <span className="animate-spin">🌀</span> // أيقونة تحميل بسيطة
+              ) : job.status === "active" ? (
+                <XCircle className="h-4 w-4" />
+              ) : (
+                <CheckCircle className="h-4 w-4" /> // أيقونة مختلفة للتنشيط
+              )}
+
+              {job.status === "active"
+                ? t("jobs.closeJob")
+                : t("jobs.activeJob")}
             </Button>
-            <Link href={`/applicants?job=${job.id}`}>
-              <Button variant="outline" className="gap-2 bg-transparent">
-                <Users className="h-4 w-4" />
-                {t("jobs.viewApplicants")}
-              </Button>
-            </Link>
+            <Button
+              variant="outline"
+              className="gap-2 shadow-sm hover:shadow-primary/20 transition-all border-primary/30 text-primary"
+              onClick={() => handleViewApplicants(job.id)}
+            >
+              <Users className="h-4 w-4" />
+              {t("jobs.viewApplicants")}
+            </Button>
           </div>
         </div>
       </DialogContent>

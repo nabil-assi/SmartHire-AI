@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react"
+import React from "react";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -9,7 +9,13 @@ import { Eye, EyeOff, Mail, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { useLanguage } from "@/lib/i18n/language-context";
 
 export default function LoginPage() {
@@ -25,10 +31,43 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    // Simulate login
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`,
+        {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+          },
+          body: JSON.stringify({
+            email: formData.email,
+            password: formData.password,
+          }),
+          credentials: "include",
+        },
+      );
+      if (!response.ok) {
+        throw new Error(`Error while logging: ${response.status}`);
+      }
+      const result = await response.json();
+      if (result.success && result.data.role) {
+        const role = result.data.role;
+        if (role === "APPLICANT") {
+          router.push("/candidate/jobs");
+        } else if (role === "RECRUITER") {
+          router.push("/dashboard");
+        } else {
+          router.push("/candidate/jobs");
+        }
+      }
+      console.log(`Sucessfully logged in: ${result}`);
+      router.refresh();
+    } catch (error: any) {
+      console.error(`Error while login: ${error.message}`);
+    } finally {
+      setIsLoading(false);
+    }
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    setIsLoading(false);
-    router.push("/dashboard");
   };
 
   const handleGoogleLogin = () => {
@@ -175,7 +214,10 @@ export default function LoginPage() {
 
           <p className="text-center text-sm text-muted-foreground">
             {t("auth.noAccount")}{" "}
-            <Link href="/register" className="text-primary hover:underline font-medium">
+            <Link
+              href="/register"
+              className="text-primary hover:underline font-medium"
+            >
               {t("auth.register")}
             </Link>
           </p>

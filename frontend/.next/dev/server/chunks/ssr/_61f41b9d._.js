@@ -242,7 +242,9 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2
 var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/ui/card.tsx [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/ui/table.tsx [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$i18n$2f$language$2d$context$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/i18n/language-context.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
 "use client";
+;
 ;
 ;
 ;
@@ -290,6 +292,20 @@ const myApplications = [
 ];
 function MyApplicationsPage() {
     const { t, language } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$i18n$2f$language$2d$context$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useLanguage"])();
+    const [isLoading, setIsLoading] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(true);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        const fetchJobs = async ()=>{
+            try {
+                setIsLoading(true);
+                const res = await fetch(`${("TURBOPACK compile-time value", "http://localhost:5000")}/api/applications/my`);
+                const result = await res.json();
+            } catch (error) {
+                console.error("Error fetching applications:", error);
+            } finally{
+                setIsLoading(false);
+            }
+        };
+    });
     const getStatusIcon = (status)=>{
         switch(status){
             case "shortlisted":
@@ -297,7 +313,7 @@ function MyApplicationsPage() {
                     className: "h-4 w-4 text-accent"
                 }, void 0, false, {
                     fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                    lineNumber: 63,
+                    lineNumber: 80,
                     columnNumber: 16
                 }, this);
             case "reviewed":
@@ -305,7 +321,7 @@ function MyApplicationsPage() {
                     className: "h-4 w-4 text-primary"
                 }, void 0, false, {
                     fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                    lineNumber: 65,
+                    lineNumber: 82,
                     columnNumber: 16
                 }, this);
             case "pending":
@@ -313,7 +329,7 @@ function MyApplicationsPage() {
                     className: "h-4 w-4 text-muted-foreground"
                 }, void 0, false, {
                     fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                    lineNumber: 67,
+                    lineNumber: 84,
                     columnNumber: 16
                 }, this);
             case "rejected":
@@ -321,7 +337,7 @@ function MyApplicationsPage() {
                     className: "h-4 w-4 text-destructive"
                 }, void 0, false, {
                     fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                    lineNumber: 69,
+                    lineNumber: 86,
                     columnNumber: 16
                 }, this);
             default:
@@ -329,7 +345,7 @@ function MyApplicationsPage() {
                     className: "h-4 w-4 text-muted-foreground"
                 }, void 0, false, {
                     fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                    lineNumber: 71,
+                    lineNumber: 88,
                     columnNumber: 16
                 }, this);
         }
@@ -372,7 +388,7 @@ function MyApplicationsPage() {
                         children: t("candidate.myApplications")
                     }, void 0, false, {
                         fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                        lineNumber: 108,
+                        lineNumber: 125,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -380,13 +396,13 @@ function MyApplicationsPage() {
                         children: language === "en" ? `You have ${myApplications.length} applications` : `لديك ${myApplications.length} طلبات`
                     }, void 0, false, {
                         fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                        lineNumber: 111,
+                        lineNumber: 128,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                lineNumber: 107,
+                lineNumber: 124,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
@@ -404,7 +420,7 @@ function MyApplicationsPage() {
                                             children: language === "en" ? "Job Title" : "المسمى الوظيفي"
                                         }, void 0, false, {
                                             fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                            lineNumber: 124,
+                                            lineNumber: 141,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -412,7 +428,7 @@ function MyApplicationsPage() {
                                             children: language === "en" ? "Department" : "القسم"
                                         }, void 0, false, {
                                             fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                            lineNumber: 127,
+                                            lineNumber: 144,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -420,7 +436,7 @@ function MyApplicationsPage() {
                                             children: t("candidate.applicationDate")
                                         }, void 0, false, {
                                             fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                            lineNumber: 130,
+                                            lineNumber: 147,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -428,7 +444,7 @@ function MyApplicationsPage() {
                                             children: t("candidate.currentStatus")
                                         }, void 0, false, {
                                             fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                            lineNumber: 133,
+                                            lineNumber: 150,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -436,18 +452,18 @@ function MyApplicationsPage() {
                                             children: language === "en" ? "Message" : "الرسالة"
                                         }, void 0, false, {
                                             fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                            lineNumber: 136,
+                                            lineNumber: 153,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                    lineNumber: 123,
+                                    lineNumber: 140,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                lineNumber: 122,
+                                lineNumber: 139,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableBody"], {
@@ -462,7 +478,7 @@ function MyApplicationsPage() {
                                                             children: application.jobTitle
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                                            lineNumber: 146,
+                                                            lineNumber: 163,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -470,18 +486,18 @@ function MyApplicationsPage() {
                                                             children: application.company
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                                            lineNumber: 149,
+                                                            lineNumber: 166,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                                    lineNumber: 145,
+                                                    lineNumber: 162,
                                                     columnNumber: 21
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                                lineNumber: 144,
+                                                lineNumber: 161,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -489,7 +505,7 @@ function MyApplicationsPage() {
                                                 children: application.department
                                             }, void 0, false, {
                                                 fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                                lineNumber: 154,
+                                                lineNumber: 171,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -497,7 +513,7 @@ function MyApplicationsPage() {
                                                 children: new Date(application.appliedDate).toLocaleDateString()
                                             }, void 0, false, {
                                                 fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                                lineNumber: 157,
+                                                lineNumber: 174,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -511,17 +527,17 @@ function MyApplicationsPage() {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                                        lineNumber: 162,
+                                                        lineNumber: 179,
                                                         columnNumber: 23
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                                    lineNumber: 161,
+                                                    lineNumber: 178,
                                                     columnNumber: 21
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                                lineNumber: 160,
+                                                lineNumber: 177,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -531,39 +547,39 @@ function MyApplicationsPage() {
                                                     children: application.statusMessage
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                                    lineNumber: 169,
+                                                    lineNumber: 186,
                                                     columnNumber: 21
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                                lineNumber: 168,
+                                                lineNumber: 185,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, application.id, true, {
                                         fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                        lineNumber: 143,
+                                        lineNumber: 160,
                                         columnNumber: 17
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                lineNumber: 141,
+                                lineNumber: 158,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                        lineNumber: 121,
+                        lineNumber: 138,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                    lineNumber: 120,
+                    lineNumber: 137,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                lineNumber: 119,
+                lineNumber: 136,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -583,7 +599,7 @@ function MyApplicationsPage() {
                                                     children: application.jobTitle
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                                    lineNumber: 187,
+                                                    lineNumber: 204,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -591,13 +607,13 @@ function MyApplicationsPage() {
                                                     children: application.department
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                                    lineNumber: 190,
+                                                    lineNumber: 207,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                            lineNumber: 186,
+                                            lineNumber: 203,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -610,23 +626,23 @@ function MyApplicationsPage() {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                                lineNumber: 195,
+                                                lineNumber: 212,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                            lineNumber: 194,
+                                            lineNumber: 211,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                    lineNumber: 185,
+                                    lineNumber: 202,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                lineNumber: 184,
+                                lineNumber: 201,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -642,7 +658,7 @@ function MyApplicationsPage() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                        lineNumber: 203,
+                                        lineNumber: 220,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -650,24 +666,24 @@ function MyApplicationsPage() {
                                         children: application.statusMessage
                                     }, void 0, false, {
                                         fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                        lineNumber: 207,
+                                        lineNumber: 224,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                                lineNumber: 202,
+                                lineNumber: 219,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, application.id, true, {
                         fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                        lineNumber: 183,
+                        lineNumber: 200,
                         columnNumber: 11
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                lineNumber: 181,
+                lineNumber: 198,
                 columnNumber: 7
             }, this),
             myApplications.length === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
@@ -678,7 +694,7 @@ function MyApplicationsPage() {
                         children: language === "en" ? "You haven't applied to any jobs yet" : "لم تتقدم لأي وظائف بعد"
                     }, void 0, false, {
                         fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                        lineNumber: 217,
+                        lineNumber: 234,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -686,19 +702,19 @@ function MyApplicationsPage() {
                         children: language === "en" ? "Browse Jobs" : "تصفح الوظائف"
                     }, void 0, false, {
                         fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                        lineNumber: 222,
+                        lineNumber: 239,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-                lineNumber: 216,
+                lineNumber: 233,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/(candidate)/candidate/applications/page.tsx",
-        lineNumber: 106,
+        lineNumber: 123,
         columnNumber: 5
     }, this);
 }

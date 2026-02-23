@@ -1,15 +1,25 @@
 import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
-
-dotenv.config();
+import cookieParser from 'cookie-parser';
+import jwt from 'jsonwebtoken';
+import { authMiddleware, AuthRequest, JWTPayload } from "./middlewares/authMiddleware";
 
 const app: Application = express();
 
 // Middlewares
-app.use(cors());
+// ...
+app.use(cors({
+
+  origin: "http://localhost:3000",
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+  credentials: true,
+}));
+
+ 
 app.use(express.json());
-// const message : string = "Hello TS";
+app.use(cookieParser());
+
+
 
 // Health Check Route
 app.get('/health', (req: Request, res: Response) => {
@@ -18,10 +28,16 @@ app.get('/health', (req: Request, res: Response) => {
 
 
 import jobRoutes from './routes/jobRoutes';
- 
+import authRoutes from './routes/authRoutes';
+import userRoutes from './routes/userRoutes';
+import applicationRoutes from './routes/applicationRoutes';
+
 // ...
-app.use('/api/jobs', jobRoutes);
- 
+app.use('/api/applications',  applicationRoutes);//auth
+app.use('/api/jobs',  jobRoutes);//auth
+app.use('/api/users',  userRoutes); //auth
+app.use('/api/auth', authRoutes);
+
 
 const PORT = process.env.PORT || 5000;
 

@@ -81,6 +81,9 @@ const translations: Record<Language, Record<string, string>> = {
     "jobs.requiredSkills": "Required Skills",
     "jobs.description": "Job Description",
     "jobs.closeJob": "Close Job",
+    "jobs.activeJob": "Activate Job",
+    "jobs.deleteJob": "Delete Job",
+
     "jobs.viewApplicants": "View All Applicants",
 
     // Applicants
@@ -216,7 +219,8 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Applicants
     "applicants.title": "إدارة المتقدمين",
-    "applicants.search": "البحث بالاسم، البريد الإلكتروني، الكلمات المفتاحية...",
+    "applicants.search":
+      "البحث بالاسم، البريد الإلكتروني، الكلمات المفتاحية...",
     "applicants.matchScore": "نقاط التطابق",
     "applicants.appliedDate": "تاريخ التقديم",
     "applicants.lastUpdated": "آخر تحديث",
@@ -284,7 +288,7 @@ const translations: Record<Language, Record<string, string>> = {
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(
-  undefined
+  undefined,
 );
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -302,7 +306,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     (key: string): string => {
       return translations[language][key] || key;
     },
-    [language]
+    [language],
   );
 
   return (

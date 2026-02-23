@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE `Job` ADD COLUMN `partment` VARCHAR(191) NULL,
+    ADD COLUMN `status` VARCHAR(191) NOT NULL DEFAULT 'active';

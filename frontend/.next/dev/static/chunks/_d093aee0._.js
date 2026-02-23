@@ -74,6 +74,8 @@ const translations = {
         "jobs.requiredSkills": "Required Skills",
         "jobs.description": "Job Description",
         "jobs.closeJob": "Close Job",
+        "jobs.activeJob": "Activate Job",
+        "jobs.deleteJob": "Delete Job",
         "jobs.viewApplicants": "View All Applicants",
         // Applicants
         "applicants.title": "Applicants Management",
@@ -294,12 +296,12 @@ function LanguageProvider({ children }) {
             children: children
         }, void 0, false, {
             fileName: "[project]/lib/i18n/language-context.tsx",
-            lineNumber: 310,
+            lineNumber: 314,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/lib/i18n/language-context.tsx",
-        lineNumber: 309,
+        lineNumber: 313,
         columnNumber: 5
     }, this);
 }

@@ -13,49 +13,76 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useLanguage } from "@/lib/i18n/language-context";
+import { useEffect, useState } from "react";
 
-const myApplications = [
-  {
-    id: "1",
-    jobTitle: "Senior Software Engineer",
-    company: "HireAI Corp",
-    department: "Engineering",
-    appliedDate: "2026-01-28",
-    status: "shortlisted" as const,
-    statusMessage: "Your profile has been shortlisted! Expect a call soon.",
-  },
-  {
-    id: "2",
-    jobTitle: "Product Manager",
-    company: "HireAI Corp",
-    department: "Product",
-    appliedDate: "2026-01-20",
-    status: "reviewed" as const,
-    statusMessage: "Your application is being reviewed by our team.",
-  },
-  {
-    id: "3",
-    jobTitle: "UX Designer",
-    company: "HireAI Corp",
-    department: "Design",
-    appliedDate: "2026-01-15",
-    status: "pending" as const,
-    statusMessage: "Your application has been received and is in queue.",
-  },
-  {
-    id: "4",
-    jobTitle: "Data Analyst",
-    company: "HireAI Corp",
-    department: "Analytics",
-    appliedDate: "2025-12-10",
-    status: "rejected" as const,
-    statusMessage:
-      "We appreciate your interest but have decided to move forward with other candidates.",
-  },
-];
+// const myApplications = [
+//   {
+//     id: "1",
+//     jobTitle: "Senior Software Engineer",
+//     company: "HireAI Corp",
+//     department: "Engineering",
+//     appliedDate: "2026-01-28",
+//     status: "shortlisted" as const,
+//     statusMessage: "Your profile has been shortlisted! Expect a call soon.",
+//   },
+//   {
+//     id: "2",
+//     jobTitle: "Product Manager",
+//     company: "HireAI Corp",
+//     department: "Product",
+//     appliedDate: "2026-01-20",
+//     status: "reviewed" as const,
+//     statusMessage: "Your application is being reviewed by our team.",
+//   },
+//   {
+//     id: "3",
+//     jobTitle: "UX Designer",
+//     company: "HireAI Corp",
+//     department: "Design",
+//     appliedDate: "2026-01-15",
+//     status: "pending" as const,
+//     statusMessage: "Your application has been received and is in queue.",
+//   },
+//   {
+//     id: "4",
+//     jobTitle: "Data Analyst",
+//     company: "HireAI Corp",
+//     department: "Analytics",
+//     appliedDate: "2025-12-10",
+//     status: "rejected" as const,
+//     statusMessage:
+//       "We appreciate your interest but have decided to move forward with other candidates.",
+//   },
+// ];
 
 export default function MyApplicationsPage() {
   const { t, language } = useLanguage();
+  const [isLoading, setIsLoading] = useState(true);
+  const [myApplications, setMyApplications] = useState<any[]>([]);
+  useEffect(() => {
+    const fetchJobs = async () => {
+      try {
+        setIsLoading(true);
+        const res = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/api/applications/my`,
+          {
+            credentials: "include",
+            headers: {
+              "Content-type": "application/json",
+            },
+          },
+        );
+        if (!res.ok) throw new Error(`Error: ${res.status}`);
+        const result = await res.json();
+        setMyApplications(result.data);
+      } catch (error) {
+        console.error("Error fetching applications:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchJobs();
+  }, []);
 
   const getStatusIcon = (status: string) => {
     switch (status) {

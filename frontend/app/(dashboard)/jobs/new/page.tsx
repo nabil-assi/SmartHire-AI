@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react"
+import React, { useEffect } from "react";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -76,12 +76,33 @@ export default function NewJobPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    setIsLoading(false);
-    router.push("/jobs");
-  };
 
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/jobs/create`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        },
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Failed to create job");
+      }
+
+      router.push("/jobs");
+    } catch (error: any) {
+      console.error("Error creating job:", error);
+      alert(error.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-4">
@@ -91,7 +112,9 @@ export default function NewJobPage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-2xl font-bold text-foreground">{t("jobs.createNew")}</h1>
+          <h1 className="text-2xl font-bold text-foreground">
+            {t("jobs.createNew")}
+          </h1>
           <p className="text-muted-foreground">
             {language === "en"
               ? "Fill in the details to create a new job posting"
@@ -117,7 +140,11 @@ export default function NewJobPage() {
                   </Label>
                   <Input
                     id="title"
-                    placeholder={language === "en" ? "e.g. Senior Software Engineer" : "مثال: مهندس برمجيات أول"}
+                    placeholder={
+                      language === "en"
+                        ? "e.g. Senior Software Engineer"
+                        : "مثال: مهندس برمجيات أول"
+                    }
                     value={formData.title}
                     onChange={(e) =>
                       setFormData({ ...formData, title: e.target.value })
@@ -136,7 +163,13 @@ export default function NewJobPage() {
                       }
                     >
                       <SelectTrigger>
-                        <SelectValue placeholder={language === "en" ? "Select department" : "اختر القسم"} />
+                        <SelectValue
+                          placeholder={
+                            language === "en"
+                              ? "Select department"
+                              : "اختر القسم"
+                          }
+                        />
                       </SelectTrigger>
                       <SelectContent>
                         {departments.map((dept) => (
@@ -149,7 +182,9 @@ export default function NewJobPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label>{language === "en" ? "Experience Level" : "مستوى الخبرة"}</Label>
+                    <Label>
+                      {language === "en" ? "Experience Level" : "مستوى الخبرة"}
+                    </Label>
                     <Select
                       value={formData.experienceLevel}
                       onValueChange={(value) =>
@@ -157,7 +192,11 @@ export default function NewJobPage() {
                       }
                     >
                       <SelectTrigger>
-                        <SelectValue placeholder={language === "en" ? "Select level" : "اختر المستوى"} />
+                        <SelectValue
+                          placeholder={
+                            language === "en" ? "Select level" : "اختر المستوى"
+                          }
+                        />
                       </SelectTrigger>
                       <SelectContent>
                         {experienceLevels.map((level) => (
@@ -176,7 +215,11 @@ export default function NewJobPage() {
                   </Label>
                   <Input
                     id="location"
-                    placeholder={language === "en" ? "e.g. Remote, New York, Dubai" : "مثال: عن بعد، دبي"}
+                    placeholder={
+                      language === "en"
+                        ? "e.g. Remote, New York, Dubai"
+                        : "مثال: عن بعد، دبي"
+                    }
                     value={formData.location}
                     onChange={(e) =>
                       setFormData({ ...formData, location: e.target.value })
@@ -188,7 +231,11 @@ export default function NewJobPage() {
                   <Label htmlFor="description">{t("jobs.description")}</Label>
                   <Textarea
                     id="description"
-                    placeholder={language === "en" ? "Describe the role and responsibilities..." : "صف الدور والمسؤوليات..."}
+                    placeholder={
+                      language === "en"
+                        ? "Describe the role and responsibilities..."
+                        : "صف الدور والمسؤوليات..."
+                    }
                     rows={5}
                     value={formData.description}
                     onChange={(e) =>
@@ -204,7 +251,11 @@ export default function NewJobPage() {
                   </Label>
                   <Textarea
                     id="requirements"
-                    placeholder={language === "en" ? "List the requirements and qualifications..." : "أدرج المتطلبات والمؤهلات..."}
+                    placeholder={
+                      language === "en"
+                        ? "List the requirements and qualifications..."
+                        : "أدرج المتطلبات والمؤهلات..."
+                    }
                     rows={4}
                     value={formData.requirements}
                     onChange={(e) =>
@@ -220,12 +271,16 @@ export default function NewJobPage() {
           <div className="space-y-6">
             <Card className="border-border bg-card">
               <CardHeader>
-                <CardTitle className="text-lg">{t("jobs.requiredSkills")}</CardTitle>
+                <CardTitle className="text-lg">
+                  {t("jobs.requiredSkills")}
+                </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex gap-2">
                   <Input
-                    placeholder={language === "en" ? "Add a skill..." : "أضف مهارة..."}
+                    placeholder={
+                      language === "en" ? "Add a skill..." : "أضف مهارة..."
+                    }
                     value={skillInput}
                     onChange={(e) => setSkillInput(e.target.value)}
                     onKeyDown={(e) => {
@@ -286,8 +341,8 @@ export default function NewJobPage() {
                   {isLoading
                     ? t("common.loading")
                     : language === "en"
-                    ? "Publish Job"
-                    : "نشر الوظيفة"}
+                      ? "Publish Job"
+                      : "نشر الوظيفة"}
                 </Button>
                 <Button
                   type="button"

@@ -159,6 +159,7 @@ __turbopack_context__.s([
     "default",
     ()=>ApplyJobPage
 ]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = /*#__PURE__*/ __turbopack_context__.i("[project]/node_modules/next/dist/build/polyfills/process.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/navigation.js [app-client] (ecmascript)");
@@ -188,27 +189,16 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
-// Mock job data
-const job = {
-    id: "1",
-    title: "Senior Software Engineer",
-    department: "Engineering",
-    location: "Remote / Dubai",
-    skills: [
-        "React",
-        "TypeScript",
-        "Node.js",
-        "AWS",
-        "GraphQL"
-    ]
-};
 function ApplyJobPage() {
     _s();
     const { t, language } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$i18n$2f$language$2d$context$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"])();
-    const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"])();
+    const params = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useParams"])();
+    const jobId = params.id;
+    const apiUrl = ("TURBOPACK compile-time value", "http://localhost:5000");
     const [isLoading, setIsLoading] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [isSuccess, setIsSuccess] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [dragActive, setDragActive] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [job, setJob] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
     const [uploadedFile, setUploadedFile] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
     const [fileError, setFileError] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
     const [formData, setFormData] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
@@ -216,15 +206,38 @@ function ApplyJobPage() {
         email: "",
         phone: ""
     });
+    // Fetch job data
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "ApplyJobPage.useEffect": ()=>{
+            if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+            ;
+            const fetchJob = {
+                "ApplyJobPage.useEffect.fetchJob": async ()=>{
+                    try {
+                        setIsLoading(true);
+                        const res = await fetch(`${apiUrl}/api/jobs/${jobId}`);
+                        const result = await res.json();
+                        setJob(result.data || null);
+                    } catch (error) {
+                        console.error("Error fetching job data:", error);
+                    } finally{
+                        setIsLoading(false);
+                    }
+                }
+            }["ApplyJobPage.useEffect.fetchJob"];
+            fetchJob();
+        }
+    }["ApplyJobPage.useEffect"], [
+        jobId,
+        apiUrl
+    ]);
+    // Drag & Drop handlers
     const handleDrag = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "ApplyJobPage.useCallback[handleDrag]": (e)=>{
             e.preventDefault();
             e.stopPropagation();
-            if (e.type === "dragenter" || e.type === "dragover") {
-                setDragActive(true);
-            } else if (e.type === "dragleave") {
-                setDragActive(false);
-            }
+            if (e.type === "dragenter" || e.type === "dragover") setDragActive(true);
+            if (e.type === "dragleave") setDragActive(false);
         }
     }["ApplyJobPage.useCallback[handleDrag]"], []);
     const handleDrop = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
@@ -235,11 +248,8 @@ function ApplyJobPage() {
             setFileError("");
             const file = e.dataTransfer.files?.[0];
             if (file) {
-                if (file.type === "application/pdf") {
-                    setUploadedFile(file);
-                } else {
-                    setFileError(language === "en" ? "Please upload a PDF file only" : "يرجى تحميل ملف PDF فقط");
-                }
+                if (file.type === "application/pdf") setUploadedFile(file);
+                else setFileError(language === "en" ? "Please upload a PDF file only" : "يرجى تحميل ملف PDF فقط");
             }
         }
     }["ApplyJobPage.useCallback[handleDrop]"], [
@@ -249,11 +259,8 @@ function ApplyJobPage() {
         setFileError("");
         const file = e.target.files?.[0];
         if (file) {
-            if (file.type === "application/pdf") {
-                setUploadedFile(file);
-            } else {
-                setFileError(language === "en" ? "Please upload a PDF file only" : "يرجى تحميل ملف PDF فقط");
-            }
+            if (file.type === "application/pdf") setUploadedFile(file);
+            else setFileError(language === "en" ? "Please upload a PDF file only" : "يرجى تحميل ملف PDF فقط");
         }
     };
     const removeFile = ()=>{
@@ -267,11 +274,40 @@ function ApplyJobPage() {
             return;
         }
         setIsLoading(true);
+        try {
+            console.log(jobId);
+            if (!jobId || typeof jobId !== "string") {
+                console.error("Job ID is missing!");
+                return;
+            }
+            const data = new FormData();
+            data.append("fullName", formData.fullName);
+            data.append("email", formData.email);
+            data.append("phone", formData.phone);
+            data.append("cv", uploadedFile);
+            data.append("jobId", jobId);
+            // الاتصال الفعلي بالباك إند
+            const response = await fetch(`${("TURBOPACK compile-time value", "http://localhost:5000")}/api/jobs/${jobId}/apply`, {
+                method: "POST",
+                body: data
+            });
+            if (!response.ok) throw new Error("Failed to submit");
+            // إذا نجح الإرسال
+            setIsSuccess(true);
+        // التحويل لصفحة أخرى إذا أردت بعد 3 ثواني مثلاً
+        // setTimeout(() => router.push('/thanks'), 3000);
+        } catch (error) {
+            console.error("Error submitting application:", error);
+        } finally{
+            setIsLoading(false);
+        }
         // Simulate API call
         await new Promise((resolve)=>setTimeout(resolve, 2000));
         setIsLoading(false);
         setIsSuccess(true);
     };
+    // تحويل skills لأي صيغة Array قبل map
+    const skillsArray = job?.skills && Array.isArray(job.skills) ? job.skills : job?.skills ? job.skills.split(",").map((s)=>s.trim()) : [];
     if (isSuccess) {
         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "max-w-lg mx-auto py-12",
@@ -286,12 +322,12 @@ function ApplyJobPage() {
                                 className: "h-8 w-8 text-accent"
                             }, void 0, false, {
                                 fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                lineNumber: 121,
+                                lineNumber: 184,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                            lineNumber: 120,
+                            lineNumber: 183,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -299,15 +335,7 @@ function ApplyJobPage() {
                             children: t("candidate.applicationSuccess")
                         }, void 0, false, {
                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                            lineNumber: 123,
-                            columnNumber: 13
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "text-muted-foreground max-w-sm mx-auto",
-                            children: language === "en" ? `Your application for ${job.title} has been submitted. We will review your profile and get back to you soon.` : `تم إرسال طلبك لوظيفة ${job.title}. سنراجع ملفك الشخصي ونتواصل معك قريباً.`
-                        }, void 0, false, {
-                            fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                            lineNumber: 126,
+                            lineNumber: 186,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -320,12 +348,12 @@ function ApplyJobPage() {
                                         children: t("candidate.viewMyApplications")
                                     }, void 0, false, {
                                         fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                        lineNumber: 133,
+                                        lineNumber: 191,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                    lineNumber: 132,
+                                    lineNumber: 190,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -336,34 +364,34 @@ function ApplyJobPage() {
                                         children: language === "en" ? "Browse More Jobs" : "تصفح المزيد من الوظائف"
                                     }, void 0, false, {
                                         fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                        lineNumber: 138,
+                                        lineNumber: 196,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                    lineNumber: 137,
+                                    lineNumber: 195,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                            lineNumber: 131,
+                            lineNumber: 189,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                    lineNumber: 119,
+                    lineNumber: 182,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                lineNumber: 118,
+                lineNumber: 181,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-            lineNumber: 117,
+            lineNumber: 180,
             columnNumber: 7
         }, this);
     }
@@ -383,50 +411,40 @@ function ApplyJobPage() {
                                 className: "h-4 w-4"
                             }, void 0, false, {
                                 fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                lineNumber: 154,
+                                lineNumber: 215,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                            lineNumber: 153,
+                            lineNumber: 214,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                        lineNumber: 152,
+                        lineNumber: 213,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                                className: "text-2xl font-bold text-foreground",
-                                children: language === "en" ? "Apply for Position" : "التقدم للوظيفة"
-                            }, void 0, false, {
-                                fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                lineNumber: 158,
-                                columnNumber: 11
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                className: "text-muted-foreground",
-                                children: job.title
-                            }, void 0, false, {
-                                fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                lineNumber: 161,
-                                columnNumber: 11
-                            }, this)
-                        ]
-                    }, void 0, true, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
+                            className: "text-2xl font-bold text-foreground",
+                            children: language === "en" ? "Apply for Position" : "التقدم للوظيفة"
+                        }, void 0, false, {
+                            fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
+                            lineNumber: 219,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
                         fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                        lineNumber: 157,
+                        lineNumber: 218,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                lineNumber: 151,
+                lineNumber: 212,
                 columnNumber: 7
             }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
+            job && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
                 className: "border-border bg-card",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardHeader"], {
@@ -436,13 +454,13 @@ function ApplyJobPage() {
                             children: job.title
                         }, void 0, false, {
                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                            lineNumber: 168,
-                            columnNumber: 11
+                            lineNumber: 229,
+                            columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                        lineNumber: 167,
-                        columnNumber: 9
+                        lineNumber: 228,
+                        columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
                         className: "space-y-3",
@@ -456,36 +474,36 @@ function ApplyJobPage() {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                lineNumber: 171,
-                                columnNumber: 11
+                                lineNumber: 232,
+                                columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "flex flex-wrap gap-2",
-                                children: job.skills.map((skill)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
+                                children: skillsArray.map((skill)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
                                         variant: "secondary",
                                         className: "text-xs",
                                         children: skill
                                     }, skill, false, {
                                         fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                        lineNumber: 176,
-                                        columnNumber: 15
+                                        lineNumber: 237,
+                                        columnNumber: 17
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                lineNumber: 174,
-                                columnNumber: 11
+                                lineNumber: 235,
+                                columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                        lineNumber: 170,
-                        columnNumber: 9
+                        lineNumber: 231,
+                        columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                lineNumber: 166,
-                columnNumber: 7
+                lineNumber: 227,
+                columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
                 onSubmit: handleSubmit,
@@ -498,12 +516,12 @@ function ApplyJobPage() {
                                 children: language === "en" ? "Your Information" : "معلوماتك"
                             }, void 0, false, {
                                 fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                lineNumber: 188,
+                                lineNumber: 250,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                            lineNumber: 187,
+                            lineNumber: 249,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -517,7 +535,7 @@ function ApplyJobPage() {
                                             children: t("auth.fullName")
                                         }, void 0, false, {
                                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                            lineNumber: 194,
+                                            lineNumber: 257,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -531,13 +549,13 @@ function ApplyJobPage() {
                                             required: true
                                         }, void 0, false, {
                                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                            lineNumber: 195,
+                                            lineNumber: 258,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                    lineNumber: 193,
+                                    lineNumber: 256,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -548,7 +566,7 @@ function ApplyJobPage() {
                                             children: t("auth.email")
                                         }, void 0, false, {
                                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                            lineNumber: 207,
+                                            lineNumber: 271,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -563,13 +581,13 @@ function ApplyJobPage() {
                                             required: true
                                         }, void 0, false, {
                                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                            lineNumber: 208,
+                                            lineNumber: 272,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                    lineNumber: 206,
+                                    lineNumber: 270,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -580,7 +598,7 @@ function ApplyJobPage() {
                                             children: t("candidate.phone")
                                         }, void 0, false, {
                                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                            lineNumber: 221,
+                                            lineNumber: 286,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -595,13 +613,13 @@ function ApplyJobPage() {
                                             required: true
                                         }, void 0, false, {
                                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                            lineNumber: 222,
+                                            lineNumber: 287,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                    lineNumber: 220,
+                                    lineNumber: 285,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -611,7 +629,7 @@ function ApplyJobPage() {
                                             children: t("candidate.uploadCV")
                                         }, void 0, false, {
                                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                            lineNumber: 236,
+                                            lineNumber: 301,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -627,7 +645,7 @@ function ApplyJobPage() {
                                                         className: "h-8 w-8 text-accent"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                                        lineNumber: 254,
+                                                        lineNumber: 319,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -638,7 +656,7 @@ function ApplyJobPage() {
                                                                 children: uploadedFile.name
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                                                lineNumber: 256,
+                                                                lineNumber: 321,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -649,13 +667,13 @@ function ApplyJobPage() {
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                                                lineNumber: 259,
+                                                                lineNumber: 324,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                                        lineNumber: 255,
+                                                        lineNumber: 320,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -668,18 +686,18 @@ function ApplyJobPage() {
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                                            lineNumber: 270,
+                                                            lineNumber: 335,
                                                             columnNumber: 23
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                                        lineNumber: 263,
+                                                        lineNumber: 328,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                                lineNumber: 253,
+                                                lineNumber: 318,
                                                 columnNumber: 19
                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                                                 children: [
@@ -687,7 +705,7 @@ function ApplyJobPage() {
                                                         className: "h-10 w-10 mx-auto text-muted-foreground mb-3"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                                        lineNumber: 275,
+                                                        lineNumber: 340,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -695,7 +713,7 @@ function ApplyJobPage() {
                                                         children: t("candidate.dragDrop")
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                                        lineNumber: 276,
+                                                        lineNumber: 341,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -703,7 +721,7 @@ function ApplyJobPage() {
                                                         children: t("candidate.pdfOnly")
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                                        lineNumber: 279,
+                                                        lineNumber: 344,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -713,14 +731,14 @@ function ApplyJobPage() {
                                                         className: "absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                                        lineNumber: 282,
+                                                        lineNumber: 347,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true)
                                         }, void 0, false, {
                                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                            lineNumber: 237,
+                                            lineNumber: 302,
                                             columnNumber: 15
                                         }, this),
                                         fileError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -730,20 +748,20 @@ function ApplyJobPage() {
                                                     className: "h-4 w-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                                    lineNumber: 293,
+                                                    lineNumber: 358,
                                                     columnNumber: 19
                                                 }, this),
                                                 fileError
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                            lineNumber: 292,
+                                            lineNumber: 357,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                    lineNumber: 235,
+                                    lineNumber: 300,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -751,7 +769,7 @@ function ApplyJobPage() {
                                     children: t("candidate.privacyNote")
                                 }, void 0, false, {
                                     fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                    lineNumber: 300,
+                                    lineNumber: 365,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -761,37 +779,37 @@ function ApplyJobPage() {
                                     children: isLoading ? t("common.loading") : t("candidate.submitApplication")
                                 }, void 0, false, {
                                     fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                                    lineNumber: 304,
+                                    lineNumber: 369,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                            lineNumber: 192,
+                            lineNumber: 254,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                    lineNumber: 186,
+                    lineNumber: 248,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-                lineNumber: 185,
+                lineNumber: 247,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/(candidate)/candidate/jobs/[id]/apply/page.tsx",
-        lineNumber: 150,
+        lineNumber: 210,
         columnNumber: 5
     }, this);
 }
-_s(ApplyJobPage, "NdrJFeofSQSmU0XlVfcO/039wDU=", false, function() {
+_s(ApplyJobPage, "ehLnyu4ZMRQtfnUQERwXp8y+4LI=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$i18n$2f$language$2d$context$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLanguage"],
-        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"]
+        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useParams"]
     ];
 });
 _c = ApplyJobPage;

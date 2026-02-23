@@ -1,7 +1,16 @@
 "use client";
 
-import { useState } from "react";
-import { Plus, Search, Filter, MoreHorizontal, Eye, Edit, Archive, Trash2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import {
+  Plus,
+  Search,
+  Filter,
+  MoreHorizontal,
+  Eye,
+  Edit,
+  Archive,
+  Trash2,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -32,64 +41,24 @@ import { useLanguage } from "@/lib/i18n/language-context";
 import Link from "next/link";
 import { JobDetailModal } from "@/components/jobs/job-detail-modal";
 
-const jobs = [
-  {
-    id: "1",
-    title: "Senior Software Engineer",
-    department: "Engineering",
-    status: "active" as const,
-    applicants: 45,
-    createdDate: "2026-01-15",
-    description: "We are looking for a senior software engineer to join our team...",
-    skills: ["React", "TypeScript", "Node.js", "AWS", "GraphQL"],
-  },
-  {
-    id: "2",
-    title: "Product Manager",
-    department: "Product",
-    status: "active" as const,
-    applicants: 38,
-    createdDate: "2026-01-12",
-    description: "Lead product strategy and development for our flagship product...",
-    skills: ["Product Strategy", "Agile", "User Research", "Analytics"],
-  },
-  {
-    id: "3",
-    title: "UX Designer",
-    department: "Design",
-    status: "active" as const,
-    applicants: 32,
-    createdDate: "2026-01-10",
-    description: "Create beautiful and intuitive user experiences...",
-    skills: ["Figma", "User Research", "Prototyping", "Design Systems"],
-  },
-  {
-    id: "4",
-    title: "Data Analyst",
-    department: "Analytics",
-    status: "closed" as const,
-    applicants: 28,
-    createdDate: "2025-12-20",
-    description: "Analyze data to drive business decisions...",
-    skills: ["SQL", "Python", "Tableau", "Statistics"],
-  },
-  {
-    id: "5",
-    title: "DevOps Engineer",
-    department: "Engineering",
-    status: "active" as const,
-    applicants: 22,
-    createdDate: "2026-01-08",
-    description: "Build and maintain our cloud infrastructure...",
-    skills: ["Kubernetes", "Docker", "CI/CD", "Terraform", "AWS"],
-  },
-];
-
+interface Job {
+  id: string;
+  title: string;
+  description: string;
+  department: string; // اجعلها إجبارية إذا كنت تعرضها دائماً
+  status: "active" | "closed"; // مهم جداً للـ Badge
+  applicants: number; 
+  skills?: string;
+  createdAt: string;
+}
+ 
 export default function JobsPage() {
   const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
-  const [selectedJob, setSelectedJob] = useState<(typeof jobs)[0] | null>(null);
+  const [selectedJob, setSelectedJob] = useState<Job | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [jobs, setJobs] = useState<Job[]>([]);
 
   const filteredJobs = jobs.filter((job) => {
     const matchesSearch =
@@ -99,11 +68,32 @@ export default function JobsPage() {
     return matchesSearch && matchesStatus;
   });
 
+  useEffect(() => {
+    const fetchJobs = async () => {
+      try {
+        setIsLoading(true);
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/jobs`, {
+          credentials: "include",
+        });
+        const result = await res.json();
+        setJobs(result.data || []);
+      } catch (error) {
+        console.error(`Fetch Error: ${error}`);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchJobs();
+  }, []);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">{t("jobs.title")}</h1>
+          <h1 className="text-2xl font-bold text-foreground">
+            {t("jobs.title")}
+          </h1>
           <p className="text-muted-foreground">
             {filteredJobs.length} {t("nav.jobs").toLowerCase()}
           </p>
@@ -161,7 +151,7 @@ export default function JobsPage() {
                     {t("jobs.applicants")}
                   </TableHead>
                   <TableHead className="text-muted-foreground font-medium">
-                    {t("jobs.createdDate")}
+                    {t("jobs.createdAt")}
                   </TableHead>
                   <TableHead className="text-muted-foreground font-medium text-right">
                     {t("jobs.actions")}
@@ -183,26 +173,37 @@ export default function JobsPage() {
                     </TableCell>
                     <TableCell>
                       <Badge
-                        variant={job.status === "active" ? "default" : "secondary"}
+                        variant={
+                          job.status === "active" ? "default" : "secondary"
+                        }
                         className={
                           job.status === "active"
                             ? "bg-accent/20 text-accent hover:bg-accent/30"
                             : "bg-secondary text-muted-foreground"
                         }
                       >
-                        {job.status === "active" ? t("jobs.active") : t("jobs.closed")}
+                        {job.status === "active"
+                          ? t("jobs.active")
+                          : t("jobs.closed")}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-center text-foreground">
                       {job.applicants}
                     </TableCell>
                     <TableCell className="text-muted-foreground">
-                      {new Date(job.createdDate).toLocaleDateString()}
+                      {new Date(job.createdAt).toLocaleDateString()}
                     </TableCell>
                     <TableCell className="text-right">
                       <DropdownMenu>
-                        <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
-                          <Button variant="ghost" size="icon" className="h-8 w-8">
+                        <DropdownMenuTrigger
+                          asChild
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8"
+                          >
                             <MoreHorizontal className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>

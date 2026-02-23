@@ -13,20 +13,34 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/lib/i18n/language-context";
 import Link from "next/link";
+import Cookies from "js-cookie"; // تأكد من تثبيتها: npm i js-cookie @types/js-cookie
+import { useRouter } from "next/navigation";
 
 interface HeaderProps {
   userRole?: "recruiter" | "candidate";
   userName?: string;
 }
 
-export function Header({ userRole = "recruiter", userName = "John Doe" }: HeaderProps) {
+export function Header({ userRole = "candidate", userName = "Guest" }: HeaderProps) {
   const { language, setLanguage, t } = useLanguage();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    // 1. مسح الكوكيز (التوكن وبيانات المستخدم)
+    Cookies.remove("token", { path: '/' });
+    Cookies.remove("user", { path: '/' });
+
+    // 2. تحديث السيرفر ليتم إعادة تشغيل الـ Layout وتختفي البيانات
+    router.refresh();
+    
+    // 3. التوجه لصفحة تسجيل الدخول
+    router.push("/login");
+  };
 
   const recruiterNav = [
     { href: "/dashboard", label: t("nav.dashboard") },
     { href: "/jobs", label: t("nav.jobs") },
     { href: "/applicants", label: t("nav.applicants") },
-    { href: "/analytics", label: t("nav.analytics") },
   ];
 
   const candidateNav = [
@@ -44,12 +58,10 @@ export function Header({ userRole = "recruiter", userName = "John Doe" }: Header
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
             <span className="text-sm font-bold text-primary-foreground">H</span>
           </div>
-          <span className="hidden text-lg font-semibold text-foreground sm:inline-block">
-            HireAI
-          </span>
+          <span className="hidden text-lg font-semibold text-foreground sm:inline-block">HireAI</span>
         </Link>
 
-        {/* Center Navigation */}
+        {/* Navigation */}
         <nav className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => (
             <Link
@@ -62,38 +74,17 @@ export function Header({ userRole = "recruiter", userName = "John Doe" }: Header
           ))}
         </nav>
 
-        {/* Right Section */}
+        {/* Actions */}
         <div className="flex items-center gap-2">
-          {/* Search */}
-          <div className="relative hidden lg:block">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              placeholder={t("common.search")}
-              className="w-64 bg-secondary/50 pl-9 text-sm"
-            />
-          </div>
-
-          {/* Language Toggle */}
           <Button
             variant="ghost"
             size="icon"
             onClick={() => setLanguage(language === "en" ? "ar" : "en")}
-            className="h-9 w-9"
           >
             <Globe className="h-4 w-4" />
-            <span className="sr-only">Toggle language</span>
           </Button>
 
-          {/* Notifications */}
-          <Button variant="ghost" size="icon" className="relative h-9 w-9">
-            <Bell className="h-4 w-4" />
-            <Badge className="absolute -right-1 -top-1 h-5 w-5 rounded-full p-0 text-[10px]">
-              3
-            </Badge>
-            <span className="sr-only">{t("common.notifications")}</span>
-          </Button>
-
-          {/* User Menu */}
+          {/* User Profile Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="flex items-center gap-2 px-2">
@@ -101,25 +92,28 @@ export function Header({ userRole = "recruiter", userName = "John Doe" }: Header
                   <User className="h-4 w-4" />
                 </div>
                 <div className="hidden flex-col items-start text-left md:flex">
-                  <span className="text-sm font-medium text-foreground">{userName}</span>
-                  <span className="text-xs text-muted-foreground capitalize">
-                    {userRole === "recruiter" ? t("auth.recruiter") : t("auth.candidate")}
-                  </span>
+                  <span className="text-sm font-medium">{userName}</span>
+                  <span className="text-xs text-muted-foreground capitalize">{userRole}</span>
                 </div>
-                <ChevronDown className="hidden h-4 w-4 text-muted-foreground md:block" />
+                <ChevronDown className="h-4 w-4 text-muted-foreground" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
-              <DropdownMenuItem>
-                <User className="mr-2 h-4 w-4" />
-                {t("common.profile")}
+              <DropdownMenuItem asChild>
+                <Link href="/profile" className="flex items-center w-full">
+                  <User className="mr-2 h-4 w-4" /> {t("common.profile")}
+                </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Settings className="mr-2 h-4 w-4" />
-                {t("common.settings")}
+              <DropdownMenuItem asChild>
+                <Link href="/settings" className="flex items-center w-full">
+                  <Settings className="mr-2 h-4 w-4" /> {t("common.settings")}
+                </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem className="text-destructive">
+              <DropdownMenuItem 
+                className="text-destructive focus:bg-destructive focus:text-destructive-foreground" 
+                onClick={handleLogout}
+              >
                 <LogOut className="mr-2 h-4 w-4" />
                 {t("common.logout")}
               </DropdownMenuItem>
