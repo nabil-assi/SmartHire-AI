@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/chart";
 import { useLanguage } from "@/lib/i18n/language-context";
 
+
 const applicationsPerJob = [
   { job: "Sr. Engineer", applications: 45 },
   { job: "Product Mgr", applications: 38 },
@@ -45,8 +46,16 @@ const matchScoreTrend = [
   { month: "May", score: 82 },
   { month: "Jun", score: 85 },
 ];
+interface DashboardChartsProps {
+  data: {
+    jobs: {
+      title: string;
+      applications: number;
+    }[];
+  };
+}
 
-export function DashboardCharts() {
+export function DashboardCharts({ data }: DashboardChartsProps) {
   const { t } = useLanguage();
 
   return (

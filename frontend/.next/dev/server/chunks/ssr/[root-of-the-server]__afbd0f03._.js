@@ -828,7 +828,7 @@ function JobDetailModal({ job, open, onClose }) {
             // هنا يجب أن تضع البيانات في State لتعرضها في الواجهة
             setApplicants(result.data);
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].success("Applicants loaded!");
-            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$router$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].push(`/dashboard/jobs/${job.id}/applicants`); // تأكد من أن هذا المسار موجود في تطبيقك
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$router$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].push(`/dashboard/jobs/${job.id}/applicants`);
         } catch (error) {
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$sonner$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["toast"].error("Error fetching applicants");
         } finally{

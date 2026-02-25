@@ -146,7 +146,7 @@ export function JobDetailModal({ job, open, onClose }: JobDetailModalProps) {
 
       toast.success("Applicants loaded!");
 
-      router.push(`/dashboard/jobs/${job.id}/applicants`); // تأكد من أن هذا المسار موجود في تطبيقك
+      router.push(`/dashboard/jobs/${job.id}/applicants`); 
     } catch (error) {
       toast.error("Error fetching applicants");
     } finally {

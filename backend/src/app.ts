@@ -31,8 +31,10 @@ import jobRoutes from './routes/jobRoutes';
 import authRoutes from './routes/authRoutes';
 import userRoutes from './routes/userRoutes';
 import applicationRoutes from './routes/applicationRoutes';
+import dashboardRoutes from './routes/dashboardRoutes';
 
 // ...
+app.use('/api/dashboard',  dashboardRoutes);//auth
 app.use('/api/applications',  applicationRoutes);//auth
 app.use('/api/jobs',  jobRoutes);//auth
 app.use('/api/users',  userRoutes); //auth
